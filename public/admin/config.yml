@@ -9,13 +9,11 @@ backend:
   name: git-gateway
   repo: kantordesabuatan1-eng/kantordesa
   branch: main
-
   auth_type: pkce
   base_url: https://auth.decapbridge.com
   auth_endpoint: /sites/523ee034-0f52-4232-af4e-31ca27e29755/pkce
   auth_token_endpoint: /sites/523ee034-0f52-4232-af4e-31ca27e29755/token
   gateway_url: https://gateway.decapbridge.com
-
   commit_messages:
     create: 'Create {{collection}} "{{slug}}" - {{author-name}} <{{author-login}}> via DecapBridge'
     update: 'Update {{collection}} "{{slug}}" - {{author-name}} <{{author-login}}> via DecapBridge'
@@ -113,7 +111,6 @@ collections:
           - { label: "Jumlah Penduduk", name: "jumlah_penduduk", widget: "string" }
           - { label: "Luas Wilayah", name: "luas_wilayah", widget: "string" }
           - { label: "Jumlah Dusun", name: "jumlah_dusun", widget: "string" }
-
           - { label: "Facebook", name: "facebook", widget: "string", required: false }
           - { label: "Instagram", name: "instagram", widget: "string", required: false }
           - { label: "YouTube", name: "youtube", widget: "string", required: false }
@@ -169,7 +166,6 @@ collections:
 
   # --------------------------------------------------------
   # BERITA
-  # PERBAIKAN UTAMA ADA DI BAGIAN INI
   # --------------------------------------------------------
 
   - name: "berita"
@@ -180,12 +176,11 @@ collections:
     # Gunakan judul sebagai identitas entri
     identifier_field: "judul"
 
-    # Nama file dibuat berdasarkan tanggal dan judul
-    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    # Batasi panjang slug agar nama file tidak terlalu panjang
+    slug: "{{year}}-{{month}}-{{day}}-{{slug | truncate(50)}}"
 
     fields:
       - { label: "Judul", name: "judul", widget: "string" }
-
       - { label: "Tanggal", name: "tanggal", widget: "datetime" }
 
       - label: "Kategori"
@@ -200,9 +195,7 @@ collections:
           - "Lainnya"
 
       - { label: "Gambar Sampul", name: "gambar_sampul", widget: "image" }
-
       - { label: "Ringkasan Singkat", name: "ringkasan", widget: "text" }
-
       - { label: "Isi Berita", name: "body", widget: "markdown" }
 
   # --------------------------------------------------------
