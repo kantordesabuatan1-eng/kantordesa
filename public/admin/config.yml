@@ -177,7 +177,7 @@ collections:
     identifier_field: "judul"
 
     # Batasi panjang slug agar nama file tidak terlalu panjang
-    slug: "{{year}}-{{month}}-{{day}}-{{slug | truncate(50)}}"
+    slug: "{{year}}-{{month}}-{{day}}-{{judul | truncate(50)}}"
 
     fields:
       - { label: "Judul", name: "judul", widget: "string" }
