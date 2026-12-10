@@ -1,21 +1,28 @@
-# Autentikasi pakai DecapBridge (PKCE) - menggantikan Netlify Identity + Git Gateway
-# yang sudah deprecated/bermasalah. Dikelola lewat dashboard decapbridge.com
+
+# ==========================================================
+# DECAP CMS - KANTOR DESA BUATAN I
+# Authentication: DecapBridge PKCE
+# Media Storage: Cloudinary
+# ==========================================================
+
 backend:
   name: git-gateway
   repo: kantordesabuatan1-eng/kantordesa
   branch: main
+
   auth_type: pkce
   base_url: https://auth.decapbridge.com
   auth_endpoint: /sites/523ee034-0f52-4232-af4e-31ca27e29755/pkce
   auth_token_endpoint: /sites/523ee034-0f52-4232-af4e-31ca27e29755/token
   gateway_url: https://gateway.decapbridge.com
+
   commit_messages:
-    create: Create {{collection}} "{{slug}}" - {{author-name}} <{{author-login}}> via DecapBridge
-    update: Update {{collection}} "{{slug}}" - {{author-name}} <{{author-login}}> via DecapBridge
-    delete: Delete {{collection}} "{{slug}}" - {{author-name}} <{{author-login}}> via DecapBridge
-    uploadMedia: Upload "{{path}}" - {{author-name}} <{{author-login}}> via DecapBridge
-    deleteMedia: Delete "{{path}}" - {{author-name}} <{{author-login}}> via DecapBridge
-    openAuthoring: Message {{message}} - {{author-name}} <{{author-login}}> via DecapBridge
+    create: 'Create {{collection}} "{{slug}}" - {{author-name}} <{{author-login}}> via DecapBridge'
+    update: 'Update {{collection}} "{{slug}}" - {{author-name}} <{{author-login}}> via DecapBridge'
+    delete: 'Delete {{collection}} "{{slug}}" - {{author-name}} <{{author-login}}> via DecapBridge'
+    uploadMedia: 'Upload "{{path}}" - {{author-name}} <{{author-login}}> via DecapBridge'
+    deleteMedia: 'Delete "{{path}}" - {{author-name}} <{{author-login}}> via DecapBridge'
+    openAuthoring: 'Message {{message}} - {{author-name}} <{{author-login}}> via DecapBridge'
 
 auth:
   email_claim: email
@@ -26,24 +33,32 @@ auth:
 logo_url: https://decapbridge.com/decapcms-with-bridge.svg
 site_url: https://kantordesa.vercel.app
 
-# --- Cloudinary sebagai tempat penyimpanan gambar ---
+# ==========================================================
+# CLOUDINARY MEDIA LIBRARY
+# ==========================================================
+
 media_library:
   name: cloudinary
   config:
     cloud_name: i9paamco
-    api_key: 617176167161627
+    api_key: "617176167161627"
     uploadPreset: gtds41aa
 
-# Folder ini tidak lagi dipakai untuk gambar baru setelah Cloudinary aktif di atas,
-# tapi biarkan tetap ada supaya gambar-gambar lama yang sudah terlanjur
-# tersimpan di GitHub tetap tampil normal.
 media_folder: "public/images/uploads"
 public_folder: "/images/uploads"
 
 locale: "id"
 
+# ==========================================================
+# COLLECTIONS
+# ==========================================================
+
 collections:
-  # ------- Pengaturan umum (satu file) -------
+
+  # --------------------------------------------------------
+  # PENGATURAN UMUM
+  # --------------------------------------------------------
+
   - name: "pengaturan"
     label: "Pengaturan Umum"
     files:
@@ -51,29 +66,42 @@ collections:
         label: "Info Desa"
         file: "content/settings/umum.yml"
         fields:
-          - { label: "Logo Desa", name: "logo", widget: "image", required: false, hint: "Kosongkan jika belum ada logo — akan pakai lambang huruf otomatis. Gunakan file PNG dengan latar belakang transparan agar bentuk asli logo (mis. perisai) tampil utuh, tidak dipotong bulat." }
-          - { label: "Logo Kedua (mis. logo Kabupaten/Pemda)", name: "logo_kedua", widget: "image", required: false, hint: "Opsional. Ditampilkan bulat (seperti foto profil), dipisah garis '|' dari logo pertama." }
-          - { label: "Foto Latar Belakang Beranda", name: "foto_latar_beranda", widget: "image", required: false, hint: "Foto ini muncul samar di belakang judul halaman Beranda." }
-          - label: "Link Embed Google Maps (Kantor Desa)"
+          - label: "Logo Desa"
+            name: "logo"
+            widget: "image"
+            required: false
+            hint: "Kosongkan jika belum ada logo."
+
+          - label: "Logo Kedua"
+            name: "logo_kedua"
+            widget: "image"
+            required: false
+
+          - label: "Foto Latar Belakang Beranda"
+            name: "foto_latar_beranda"
+            widget: "image"
+            required: false
+
+          - label: "Link Embed Google Maps"
             name: "maps_embed_url"
             widget: "string"
             required: false
-            hint: "Buka Google Maps → cari lokasi kantor desa → klik Bagikan → Sematkan peta → salin bagian src=\"...\" dari kode iframe-nya, tempel di sini."
+
           - label: "Nomor WhatsApp Pengaduan"
             name: "nomor_wa_pengaduan"
             widget: "string"
             required: false
-            hint: "Isi dengan format 62 (tanpa 0 di depan, tanpa spasi/tanda -), contoh: 6281234567890. Kosongkan jika belum ingin menampilkan tombol WA."
-          - label: "Cloudinary - Cloud Name"
+
+          - label: "Cloudinary Cloud Name"
             name: "cloudinary_cloud_name"
             widget: "string"
             required: false
-            hint: "Isi sama seperti cloud_name di bagian media_library atas file ini (i9paamco). Dipakai untuk upload foto lewat form pengaduan di situs."
-          - label: "Cloudinary - Upload Preset (Unsigned)"
+
+          - label: "Cloudinary Upload Preset"
             name: "cloudinary_upload_preset"
             widget: "string"
             required: false
-            hint: "Isi sama seperti uploadPreset di bagian media_library atas file ini (gtds41aa)."
+
           - { label: "Nama Desa", name: "nama_desa", widget: "string" }
           - { label: "Kecamatan", name: "kecamatan", widget: "string" }
           - { label: "Kabupaten", name: "kabupaten", widget: "string" }
@@ -85,11 +113,15 @@ collections:
           - { label: "Jumlah Penduduk", name: "jumlah_penduduk", widget: "string" }
           - { label: "Luas Wilayah", name: "luas_wilayah", widget: "string" }
           - { label: "Jumlah Dusun", name: "jumlah_dusun", widget: "string" }
+
           - { label: "Facebook", name: "facebook", widget: "string", required: false }
           - { label: "Instagram", name: "instagram", widget: "string", required: false }
           - { label: "YouTube", name: "youtube", widget: "string", required: false }
 
-  # ------- Profil Desa (satu file) -------
+  # --------------------------------------------------------
+  # PROFIL DESA
+  # --------------------------------------------------------
+
   - name: "profil"
     label: "Profil Desa"
     files:
@@ -101,19 +133,28 @@ collections:
           - { label: "Foto Sampul", name: "foto_sampul", widget: "image", required: false }
           - { label: "Nama Kepala Desa", name: "nama_kepala_desa", widget: "string", required: false }
           - { label: "Foto Kepala Desa", name: "foto_kepala_desa", widget: "image", required: false }
+
           - label: "Kata Sambutan Kepala Desa"
             name: "kata_sambutan"
             widget: "text"
             required: false
-            hint: "Tampil di Beranda bersama foto kepala desa. Kosongkan kalau belum ingin ditampilkan."
+
           - { label: "Visi", name: "visi", widget: "text" }
+
           - label: "Misi"
             name: "misi"
             widget: "list"
-            field: { label: "Poin Misi", name: "poin", widget: "string" }
-          - { label: "Isi (Sejarah, Geografis, Demografi, dst.)", name: "body", widget: "markdown" }
+            field:
+              label: "Poin Misi"
+              name: "poin"
+              widget: "string"
 
-  # ------- Struktur Organisasi -------
+          - { label: "Isi", name: "body", widget: "markdown" }
+
+  # --------------------------------------------------------
+  # STRUKTUR ORGANISASI
+  # --------------------------------------------------------
+
   - name: "struktur"
     label: "Struktur Organisasi"
     folder: "content/struktur"
@@ -122,28 +163,52 @@ collections:
     fields:
       - { label: "Nama", name: "nama", widget: "string" }
       - { label: "Jabatan", name: "jabatan", widget: "string" }
-      - { label: "Urutan Tampil", name: "urutan", widget: "number", hint: "1 = paling atas (Kepala Desa)" }
+      - { label: "Urutan Tampil", name: "urutan", widget: "number" }
       - { label: "Foto", name: "foto", widget: "image" }
       - { label: "Periode Jabatan", name: "periode", widget: "string", required: false }
 
-  # ------- Berita -------
+  # --------------------------------------------------------
+  # BERITA
+  # PERBAIKAN UTAMA ADA DI BAGIAN INI
+  # --------------------------------------------------------
+
   - name: "berita"
     label: "Berita"
     folder: "content/berita"
     create: true
+
+    # Gunakan judul sebagai identitas entri
+    identifier_field: "judul"
+
+    # Nama file dibuat berdasarkan tanggal dan judul
     slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+
     fields:
       - { label: "Judul", name: "judul", widget: "string" }
+
       - { label: "Tanggal", name: "tanggal", widget: "datetime" }
+
       - label: "Kategori"
         name: "kategori"
         widget: "select"
-        options: ["Pemerintahan", "Pembangunan", "Kegiatan Warga", "Kesehatan", "Pendidikan", "Lainnya"]
+        options:
+          - "Pemerintahan"
+          - "Pembangunan"
+          - "Kegiatan Warga"
+          - "Kesehatan"
+          - "Pendidikan"
+          - "Lainnya"
+
       - { label: "Gambar Sampul", name: "gambar_sampul", widget: "image" }
+
       - { label: "Ringkasan Singkat", name: "ringkasan", widget: "text" }
+
       - { label: "Isi Berita", name: "body", widget: "markdown" }
 
-  # ------- Layanan Publik -------
+  # --------------------------------------------------------
+  # LAYANAN PUBLIK
+  # --------------------------------------------------------
+
   - name: "layanan"
     label: "Layanan Publik"
     folder: "content/layanan"
@@ -152,15 +217,23 @@ collections:
     fields:
       - { label: "Nama Layanan", name: "nama_layanan", widget: "string" }
       - { label: "Urutan Tampil", name: "urutan", widget: "number" }
+
       - label: "Persyaratan"
         name: "persyaratan"
         widget: "list"
-        field: { label: "Syarat", name: "item", widget: "string" }
+        field:
+          label: "Syarat"
+          name: "item"
+          widget: "string"
+
       - { label: "Waktu Proses", name: "waktu_proses", widget: "string" }
       - { label: "Biaya", name: "biaya", widget: "string" }
       - { label: "Keterangan Tambahan", name: "body", widget: "markdown", required: false }
 
-  # ------- Potensi Desa / UMKM -------
+  # --------------------------------------------------------
+  # POTENSI DESA DAN UMKM
+  # --------------------------------------------------------
+
   - name: "potensi"
     label: "Potensi Desa & UMKM"
     folder: "content/potensi"
@@ -168,16 +241,26 @@ collections:
     slug: "{{slug}}"
     fields:
       - { label: "Nama Produk", name: "nama_produk", widget: "string" }
+
       - label: "Kategori"
         name: "kategori"
         widget: "select"
-        options: ["Pertanian & UMKM", "Kerajinan", "Kuliner", "Wisata", "Lainnya"]
+        options:
+          - "Pertanian & UMKM"
+          - "Kerajinan"
+          - "Kuliner"
+          - "Wisata"
+          - "Lainnya"
+
       - { label: "Foto Produk", name: "foto", widget: "image" }
       - { label: "Deskripsi Singkat", name: "deskripsi_singkat", widget: "text" }
       - { label: "Kontak Pemasaran", name: "kontak_pemasaran", widget: "string", required: false }
       - { label: "Deskripsi Lengkap", name: "body", widget: "markdown", required: false }
 
-  # ------- Galeri -------
+  # --------------------------------------------------------
+  # GALERI
+  # --------------------------------------------------------
+
   - name: "galeri"
     label: "Galeri Foto"
     folder: "content/galeri"
