@@ -4,7 +4,7 @@ judul: Kafilah Desa Buatan I Memeriahkan Pawai Ta'aruf  MTQ Ke XXII Di Kampung
 tanggal: 2026-10-25T09:04:00.000+07:00
 kategori: Lainnya
 gambar_sampul: https://res.cloudinary.com/i9paamco/image/upload/v1796955155/WhatsApp_Image_2026-12-10_at_11.07.22_xeduas.jpg
-ringkasan: Penulis Admin Si Cantik Kampung Buatan I
+ringkasan: Khafilah Kampung Buatan I
 ---
  Semangat syiar Islam menggema di Kampung Rantau Panjang. Kafilah Desa Buatan I turut ambil bagian dan memeriahkan Pawai Ta'aruf dalam rangka Musabaqah Tilawatil Qur'an MTQ ke-XXII tingkat Kecamatan Koto Gasib pada Hari Sabtu Tanggal 25 Oktober 2026.
 
